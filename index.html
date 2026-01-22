@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKMM TD - Sertifikat Peserta & Panitia</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Akses sertifikat Latihan Keterampilan Manajemen Mahasiswa Tingkat Dasar Ilmu Komputer Universitas Yatsi Madani 2026">
+    <meta name="keywords" content="LKMM TD, Sertifikat, Universitas Yatsi Madani, Ilmu Komputer">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="LKMM TD - Sertifikat Peserta & Panitia">
+    <meta property="og:description" content="Akses sertifikat Latihan Keterampilan Manajemen Mahasiswa Tingkat Dasar">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .btn-glow {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #fbbf24 0%, #fef3c7 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen text-white">
+    <!-- Three.js Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Navbar -->
+    <nav class="glass fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl sm:text-2xl font-bold text-gradient">LKMM TD 2026</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="flex items-center space-x-4">
+                        <a href="#home" class="hover:text-yellow-300 transition-colors px-3 py-2">Beranda</a>
+                        <a href="#certificates" class="hover:text-yellow-300 transition-colors px-3 py-2">Sertifikat</a>
+                        <a href="#info" class="hover:text-yellow-300 transition-colors px-3 py-2">Info</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 px-4">
+        <div class="max-w-5xl mx-auto text-center fade-in">
+            <div class="floating">
+                <h2 class="text-5xl sm:text-6xl md:text-7xl font-black mb-6 text-gradient leading-tight">
+                    Latihan Keterampilan<br>Manajemen Mahasiswa
+                </h2>
+            </div>
+            <p class="text-xl sm:text-2xl md:text-3xl font-semibold mb-4 text-yellow-200">
+                Tingkat Dasar
+            </p>
+            <p class="text-lg sm:text-xl mb-6 text-blue-200">
+                Himpunan Mahasiswa Komputer - Universitas Yatsi Madani
+            </p>
+            <div class="glass-card inline-block px-8 py-4 rounded-2xl mb-8">
+                <p class="text-2xl sm:text-3xl font-bold">📅 10-11 Januari 2026</p>
+            </div>
+            <div class="mt-12">
+                <a href="#certificates"
+                    class="inline-block bg-gradient-to-r from-yellow-400 to-yellow-500 text-blue-900 px-8 py-4 rounded-full text-lg font-bold btn-glow hover:from-yellow-300 hover:to-yellow-400">
+                    Akses Sertifikat →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="min-h-screen flex items-center justify-center px-4 py-20">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="text-center mb-16 fade-in">
+                <h3 class="text-4xl sm:text-5xl font-black mb-4 text-gradient">Akses Sertifikat</h3>
+                <p class="text-lg sm:text-xl text-blue-200">Pilih kategori sertifikat yang ingin Anda akses</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Peserta Card -->
+                <div class="glass-card rounded-3xl p-8 sm:p-10 card-hover fade-in">
+                    <div class="text-center">
+                        <div
+                            class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center pulse-glow">
+                            <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h4 class="text-3xl font-bold mb-4 text-yellow-300">Sertifikat Peserta</h4>
+                        <p class="text-blue-200 mb-8 text-lg">
+                            Akses sertifikat untuk seluruh peserta LKMM TD 2026
+                        </p>
+                        <a href="https://drive.google.com/drive/folders/15z4WAeyOHluaK0LTlaf2jFNQqZbX_ThV?usp=drive_link"
+                            target="_blank"
+                            class="block w-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-blue-900 px-8 py-4 rounded-xl text-lg font-bold btn-glow hover:from-yellow-300 hover:to-yellow-400">
+                            <span class="flex items-center justify-center">
+                                <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M7.71 3.5L1.15 15l4.55 7.5h11.6l4.55-7.5-6.56-11.5H7.71zm2.04 1.5h4.5l5.47 9.5-3.8 6.5H8.08l-3.8-6.5L9.75 5z" />
+                                </svg>
+                                Buka Google Drive
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Panitia Card -->
+                <div class="glass-card rounded-3xl p-8 sm:p-10 card-hover fade-in">
+                    <div class="text-center">
+                        <div
+                            class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center pulse-glow">
+                            <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h4 class="text-3xl font-bold mb-4 text-yellow-300">Sertifikat Panitia</h4>
+                        <p class="text-blue-200 mb-8 text-lg">
+                            Akses sertifikat untuk seluruh panitia LKMM TD 2026
+                        </p>
+                        <a href="https://drive.google.com/drive/folders/1WAYdqqcTzu0Ify_JDeMsLE5Y9ZCVzbM2?usp=drive_link"
+                            target="_blank"
+                            class="block w-full bg-gradient-to-r from-blue-500 to-blue-700 text-yellow-300 px-8 py-4 rounded-xl text-lg font-bold btn-glow hover:from-blue-600 hover:to-blue-800">
+                            <span class="flex items-center justify-center">
+                                <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M7.71 3.5L1.15 15l4.55 7.5h11.6l4.55-7.5-6.56-11.5H7.71zm2.04 1.5h4.5l5.47 9.5-3.8 6.5H8.08l-3.8-6.5L9.75 5z" />
+                                </svg>
+                                Buka Google Drive
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section id="info" class="min-h-screen flex items-center justify-center px-4 py-20">
+        <div class="max-w-4xl mx-auto w-full">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 fade-in">
+                <h3 class="text-3xl sm:text-4xl font-bold mb-8 text-center text-gradient">Informasi Acara</h3>
+
+                <div class="space-y-6 text-lg">
+                    <div class="flex items-start">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 text-yellow-300">Tanggal Pelaksanaan</h4>
+                            <p class="text-blue-200">10-11 Januari 2026</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 text-yellow-300">Penyelenggara</h4>
+                            <p class="text-blue-200">Program Studi Ilmu Komputer<br>Universitas Yatsi Madani</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 text-yellow-300">Tentang LKMM TD</h4>
+                            <p class="text-blue-200">Latihan Keterampilan Manajemen Mahasiswa Tingkat Dasar adalah
+                                kegiatan pelatihan untuk mengembangkan kemampuan kepemimpinan dan manajemen organisasi
+                                mahasiswa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 p-6 bg-white/10 rounded-2xl border border-white/20">
+                    <p class="text-center text-sm text-blue-200">
+                        💡 <strong class="text-yellow-300">Catatan:</strong> Pastikan Anda login dengan akun Google yang
+                        terdaftar untuk
+                        mengakses sertifikat
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass py-8 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-lg font-semibold mb-2 text-yellow-300">LKMM TD 2026</p>
+            <p class="text-blue-200">Himpunan Mahasiswa Komputer - Universitas Yatsi Madani</p>
+            <p class="text-sm text-blue-300 mt-4">© 2026 All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
